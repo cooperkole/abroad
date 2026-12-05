@@ -1,6 +1,6 @@
 # Cooper Abroad ✈️
 
-My birthday + Christmas list for spring 2027: a family trip-fund site for my semester in Barcelona (CIEE, Jan 4 – Apr 24, 2027, plus about three weeks of travel after).
+My birthday + Christmas list for spring 2027: a family trip-fund site for my semester in Barcelona (CIEE, Jan 4 – Apr 24, 2027).
 
 **Live:** https://cooperkole.github.io/abroad/
 
@@ -13,7 +13,7 @@ Family picks a weekend trip (or the general fund), taps **Chip in**, and their p
 1. Open **github.com/cooperkole/abroad** → `data/trips.json` → tap the **pencil** icon (✏️ "Edit this file").
 2. Find the trip they picked and add the amount to its `"received"` number. If they picked the general fund, add it to `"generalFund"` at the very top instead.
    ```json
-   "id": "greece",
+   "id": "porto",
    ...
    "received": 100,
    ```
@@ -26,14 +26,14 @@ Already 150 in there and someone sent 50? Change it to `200`. The general fund s
 
 From a Claude Code session in this repo:
 
-> **log $100 to Greece**
+> **log $100 to Porto**
 
 Claude should then:
-1. Open `data/trips.json` and add 100 to `received` on the trip with `"id": "greece"` (or to `generalFund` for "log $50 to the general fund").
+1. Open `data/trips.json` and add 100 to `received` on the trip with `"id": "porto"` (or to `generalFund` for "log $50 to the general fund").
 2. Run `node scripts/validate-data.mjs` and `node --test tests/*.test.mjs`.
-3. Commit with a message like `Log $100 to Greece` (no names) and push to `main`.
+3. Commit with a message like `Log $100 to Porto` (no names) and push to `main`.
 
-Trip ids: `madrid-1`, `seville`, `london-1`, `granada`, `north-spain`, `budapest`, `madrid-2`, `morocco`, `netherlands`, `portugal`, `italy`, `greece`, `london-2`.
+Trip ids: `lanzarote`, `madrid`, `tromso`, `granada`, `porto`, `morocco`, `cappadocia`, `italy`, `madeira`, `algarve`, `picos`.
 
 ---
 
@@ -42,7 +42,7 @@ Trip ids: `madrid-1`, `seville`, `london-1`, `granada`, `north-spain`, `budapest
 1. Upload your photo as `assets/img/postcards/{id}.jpg` (see `PHOTOS_NEEDED.md` for sizes).
 2. In `data/trips.json`, set that trip's `"status": "done"` and
    ```json
-   "postcard": { "photo": "assets/img/postcards/greece.jpg", "note": "Made it to the top of the Acropolis before 8am. Worth it." }
+   "postcard": { "photo": "assets/img/postcards/madeira.jpg", "note": "Made it up Pico do Areeiro for sunrise. Worth the 5am alarm." }
    ```
 3. Commit. It shows up under **Postcards home**. Then mail the real postcards!
 

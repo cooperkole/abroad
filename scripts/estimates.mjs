@@ -9,202 +9,167 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { RATES, BUFFER, CATEGORIES, budgetFromBreakdown } from './budget-rules.mjs';
 
-const ESTIMATE_DATE = '2026-10-20';
+const ESTIMATE_DATE = '2026-12-05';
 
-// Sources checked on the estimate date. Keys are referenced from line items as [S:key].
+// Sources checked for this plan. Keys are referenced from line items as [S:key].
 const SOURCES = {
   fx: 'EUR/USD ≈ 1.147 on 2026-09-16 (longforecast.com); USD/MAD ≈ 9.33 on 2026-09-01 (poundsterlinglive.com/history/USD-MAD-2026); GBP/USD ≈ 1.33 (derived from GBP/MAD ÷ USD/MAD, late Jul–Sep 2026)',
   ouigo: 'Ouigo Madrid–Barcelona from €9, with a reported Sept 2026 minimum-fare rise to €19 (ouigo.com/es/en/barcelona-madrid-train; nomadlawyer.org); Iryo from ~£34 on Omio',
-  rak: 'Ryanair BCN–RAK one-way fares €17–32 on sample dates (ryanair.com route page); avg ~€36 one-way (liligo.fr)',
   alhambra: 'Alhambra general admission €21 + €1.27 online fee = €22.27 (lovegranada.com/alhambra/prices, 2026)',
   colosseum: 'Colosseum standard ticket €18 + €2 booking fee (untoldItaly / romewise, 2026)',
   uffizi: 'Uffizi €29 booked in advance, €25 on the day (uffizi.it official fares)',
-  acropolis: 'Acropolis full-price ticket €30 (multiple 2026 guides; protothema.gr)',
-  naxos: 'Blue Star Piraeus–Naxos from €52.50 (ferryscanner.com, updated 2026-06-20)',
-  guggenheim: 'Guggenheim Bilbao adult €15, students 18–26 €7.50 (artvisitguide.com, 2026)',
-  hostels: 'Dorm beds: Lisbon €18–25 low season; Amsterdam $25–45; London £25–45; Budapest €8–30; W/S Europe capitals €18–40 (hostelz.com, eurovistatrips.com, 2026). Feb is the cheapest month (hostelz.com)',
+  hostels: 'Dorm beds: W/S Europe €18–40 a night; Feb is the cheapest month (hostelz.com, eurovistatrips.com, 2026)',
+  expedia: 'Expedia, 2026-12-05: Ryanair BCN ⇄ OPO about $68 round trip; Vueling BCN ⇄ RAK about $132; TAP BCN ⇄ FNC via Lisbon $244.60; Vueling BCN ⇄ FAO about $90; 109 Funchal Hostel $118 for 3 nights',
+  civitatis: 'Civitatis "3-Day Merzouga Desert Tour from Marrakech", from $114 (transport, 2 nights, breakfasts and dinners, camel rides; lunches and kasbah fees extra), checked 2026-11-30',
+  pr1: 'PR1 Pico do Areeiro–Pico Ruivo: one-way, slot booked on the SIMplifica portal €10.50, plus €4.50 for the first stretch to Pedra Rija (2026 rules: thisismadeiraisland.com, visitmadeira.com)',
+  kayak: 'Kayak, Nov 2026: BCN ⇄ Asturias about $147 on average',
   typical: 'Typical 2026 figure, not individually spot-checked — labelled as an estimate',
 };
 
 // [label, amount, currency, sourceKey, note]
 const ESTIMATES = {
-  'madrid-1': {
+  lanzarote: {
+    gettingThere: [
+      ['Vueling/Ryanair BCN ⇄ Arrecife incl. cabin bag', 170, 'USD', 'typical'],
+      ['Rental car, 3 days', 100, 'USD', 'typical', 'needed: buses barely reach Timanfaya'],
+      ['Fuel and parking', 30, 'USD', 'typical'],
+    ],
+    staying: [['Hostel or budget room, 3 nights × $40', 120, 'USD', 'typical']],
+    eating: [['4 days × $25', 100, 'USD', 'typical']],
+    doing: [
+      ['Timanfaya National Park (Montañas del Fuego + bus route)', 20, 'EUR', 'typical'],
+      ['Jameos del Agua', 15, 'EUR', 'typical'],
+      ['Cueva de los Verdes', 15, 'EUR', 'typical'],
+    ],
+  },
+  madrid: {
     gettingThere: [
       ['Ouigo/Iryo train BCN ⇄ Madrid, round trip booked ~3 weeks out', 60, 'EUR', 'ouigo', '~€30 each way'],
+      ['Bus Madrid ⇄ Segovia day trip', 16, 'EUR', 'typical'],
       ['Metro 10-trip card', 12, 'EUR', 'typical'],
     ],
-    staying: [['Hostel dorm, 2 nights × €30 (Sol/La Latina)', 60, 'EUR', 'hostels']],
+    staying: [['Hostel dorm, 2 nights × €30 (Sol/La Latina)', 60, 'EUR', 'hostels', 'less if I stay with friends']],
     eating: [['3 days × €32 (bakery breakfast, menú del día, tapas)', 96, 'EUR', 'typical']],
     doing: [
-      ['Santiago Bernabéu stadium tour', 28, 'EUR', 'typical'],
+      ['Alcázar of Segovia', 10, 'EUR', 'typical', 'the aqueduct is free'],
       ['Royal Palace', 14, 'EUR', 'typical', 'Prado & Reina Sofía are free for students under 25'],
     ],
   },
-  seville: {
+  tromso: {
     gettingThere: [
-      ['Vueling BCN ⇄ SVQ incl. cabin bag', 90, 'EUR', 'typical'],
-      ['Airport bus (EA), both ways', 10, 'EUR', 'typical'],
+      ['Flights BCN ⇄ Tromsø via Oslo incl. cabin bag', 330, 'USD', 'typical'],
+      ['Airport bus both ways', 15, 'USD', 'typical'],
     ],
-    staying: [['Hostel dorm, 2 nights × €26', 52, 'EUR', 'hostels', 'January is low season']],
-    eating: [['3 days × €28', 84, 'EUR', 'typical']],
-    doing: [
-      ['Real Alcázar', 16, 'EUR', 'typical'],
-      ['Flamenco show in Triana', 25, 'EUR', 'typical'],
-    ],
-  },
-  'london-1': {
-    gettingThere: [
-      ['easyJet/Ryanair BCN ⇄ London incl. cabin bag', 100, 'EUR', 'typical'],
-      ['UK Electronic Travel Authorisation (ETA), valid 2 years', 16, 'GBP', 'typical', 'covers London II too'],
-      ['Airport train (Gatwick/Stansted) both ways', 24, 'GBP', 'typical'],
-      ['Tube/bus on contactless, 4 days at the daily cap', 32, 'GBP', 'typical'],
-    ],
-    staying: [['Hostel dorm, 3 nights × £32 (Zones 1–2)', 96, 'GBP', 'hostels']],
-    eating: [['4 days × £28 (meal deals, markets, one pub roast)', 112, 'GBP', 'typical']],
-    doing: [
-      ['Tower of London (Crown Jewels)', 36, 'GBP', 'typical'],
-      ['Day-seat / TodayTix West End ticket', 30, 'GBP', 'typical', 'big museums are free'],
-    ],
+    staying: [['Hostel dorm, 3 nights × $55', 165, 'USD', 'typical', 'Norway is the priciest stop']],
+    eating: [['4 days × $40 (supermarket breakfasts and lunches)', 160, 'USD', 'typical']],
+    doing: [['Small-group northern lights chase', 130, 'USD', 'typical', 'lights not guaranteed']],
   },
   granada: {
     gettingThere: [
       ['Vueling BCN ⇄ GRX incl. cabin bag', 100, 'EUR', 'typical'],
       ['Airport bus, both ways', 7, 'EUR', 'typical'],
+      ['Bus to the Alpujarras villages and back', 12, 'EUR', 'typical'],
     ],
-    staying: [['Hostel dorm, 2 nights × €24 (Albaicín/centre)', 48, 'EUR', 'hostels']],
-    eating: [['3 days × €26 (free tapas with drinks helps)', 78, 'EUR', 'typical']],
+    staying: [['Hostel dorm, 3 nights × €24 (Albaicín/centre)', 72, 'EUR', 'hostels']],
+    eating: [['4 days × €26 (free tapas with drinks helps)', 104, 'EUR', 'typical']],
     doing: [
       ['Alhambra general admission (Nasrid Palaces + Generalife)', 22.27, 'EUR', 'alhambra'],
       ['Sacromonte/Albaicín walking tour (tip)', 10, 'EUR', 'typical'],
     ],
   },
-  'north-spain': {
+  porto: {
     gettingThere: [
-      ['Vueling BCN ⇄ Bilbao incl. cabin bag', 110, 'EUR', 'typical'],
-      ['Bus Bilbao ⇄ San Sebastián, both ways', 28, 'EUR', 'typical'],
-      ['Airport bus + local transit', 10, 'EUR', 'typical'],
+      ['Ryanair BCN ⇄ Porto', 68, 'USD', 'expedia'],
+      ['Airport metro + Andante transit card', 15, 'EUR', 'typical'],
+      ['Train Porto ⇄ Pinhão up the Douro', 25, 'EUR', 'typical'],
     ],
-    staying: [
-      ['Hostel dorm San Sebastián, 2 nights × €40', 80, 'EUR', 'hostels', 'SS is pricier'],
-      ['Hostel dorm Bilbao, 1 night × €30', 30, 'EUR', 'hostels'],
-    ],
-    eating: [['4 days × €38 (pintxos add up fast)', 152, 'EUR', 'typical']],
+    staying: [['Hostel dorm, 3 nights × €28', 84, 'EUR', 'hostels']],
+    eating: [['4 days × €28', 112, 'EUR', 'typical']],
     doing: [
-      ['Guggenheim Bilbao (adult price)', 15, 'EUR', 'guggenheim', 'student price €7.50 if accepted'],
-      ['Monte Igueldo funicular', 5, 'EUR', 'typical'],
-    ],
-  },
-  budapest: {
-    gettingThere: [
-      ['Wizz/Ryanair BCN ⇄ BUD incl. cabin bag', 110, 'EUR', 'typical'],
-      ['100E airport bus both ways + 72-hour transit pass', 31, 'EUR', 'typical', 'HUF converted to EUR'],
-    ],
-    staying: [['Hostel dorm, 3 nights × €20', 60, 'EUR', 'hostels']],
-    eating: [['4 days × €22', 88, 'EUR', 'typical']],
-    doing: [
-      ['Hungarian Parliament tour (non-EU price)', 33, 'EUR', 'typical'],
-      ['Széchenyi Baths (weekend ticket)', 38, 'EUR', 'typical'],
-    ],
-  },
-  'madrid-2': {
-    gettingThere: [
-      ['Ouigo/Iryo train BCN ⇄ Madrid, round trip', 60, 'EUR', 'ouigo'],
-      ['Avant/Renfe train Madrid ⇄ Toledo day trip', 28, 'EUR', 'typical'],
-      ['Metro 10-trip card', 12, 'EUR', 'typical'],
-    ],
-    staying: [['Hostel dorm, 2 nights × €30', 60, 'EUR', 'hostels']],
-    eating: [['3 days × €32', 96, 'EUR', 'typical']],
-    doing: [
-      ['Toledo Cathedral', 12, 'EUR', 'typical'],
-      ['Retiro rowboat', 6, 'EUR', 'typical'],
+      ['Port cellar tour + tasting in Gaia', 20, 'EUR', 'typical'],
+      ['Tasting at a Douro quinta', 25, 'EUR', 'typical'],
+      ['Six-bridges river cruise', 18, 'EUR', 'typical'],
+      ['Livraria Lello', 10, 'EUR', 'typical'],
     ],
   },
   morocco: {
-    gettingThere: [
-      ['Ryanair BCN ⇄ RAK incl. cabin bag', 110, 'EUR', 'rak', 'fares €17–36 + bag'],
-      ['Airport bus 19 both ways', 60, 'MAD', 'typical'],
-      ['Petit taxis around town', 150, 'MAD', 'typical'],
-    ],
-    staying: [['Riad-hostel dorm in the medina, 4 nights × 150 MAD', 600, 'MAD', 'typical', 'Fes add-on not included']],
-    eating: [['5 days × 200 MAD (food stalls, tagines, mint tea)', 1000, 'MAD', 'typical']],
+    gettingThere: [['Vueling BCN ⇄ Marrakech (Thu 5:10 PM out, Mon 8:55 PM back)', 132, 'USD', 'expedia']],
+    staying: [['Riad in Marrakech, Thu and Sun nights × $35', 70, 'USD', 'typical', 'tour covers the other 2 nights']],
+    eating: [['Lunches, drinks and Marrakech meals', 66, 'USD', 'typical', 'tour includes breakfasts and dinners']],
     doing: [
-      ['Jardin Majorelle', 170, 'MAD', 'typical'],
-      ['Bahia Palace', 100, 'MAD', 'typical'],
-      ['Local hammam + scrub', 150, 'MAD', 'typical'],
+      ['3-day Merzouga desert tour (Civitatis)', 114, 'USD', 'civitatis'],
+      ['Aït Benhaddou + Taourirt Kasbah entry fees', 10, 'USD', 'typical'],
     ],
   },
-  netherlands: {
+  cappadocia: {
     gettingThere: [
-      ['Vueling/Transavia BCN ⇄ AMS incl. cabin bag', 130, 'EUR', 'typical'],
-      ['Train Schiphol ⇄ Centraal', 12, 'EUR', 'typical'],
-      ['GVB 72-hour transit ticket', 28, 'EUR', 'typical'],
+      ['Flights BCN ⇄ Kayseri/Nevşehir via Istanbul incl. cabin bag', 270, 'USD', 'typical'],
+      ['Airport shuttle both ways', 30, 'USD', 'typical'],
     ],
-    staying: [['Hostel dorm, 3 nights × €45 incl. city tax', 135, 'EUR', 'hostels', 'Amsterdam is the priciest stop']],
-    eating: [['4 days × €35', 140, 'EUR', 'typical']],
+    staying: [['Cave hostel in Göreme, 3 nights × $35', 105, 'USD', 'typical']],
+    eating: [['4 days × $20', 80, 'USD', 'typical']],
     doing: [
-      ['Rijksmuseum', 25, 'EUR', 'typical'],
-      ['Anne Frank House', 17, 'EUR', 'typical'],
-    ],
-  },
-  portugal: {
-    gettingThere: [
-      ['Flight BCN → Lisbon (one way) incl. cabin bag', 55, 'EUR', 'typical'],
-      ['Flight Porto → BCN (one way) incl. cabin bag', 55, 'EUR', 'typical'],
-      ['Train Lisbon → Porto (Intercidades)', 25, 'EUR', 'typical'],
-      ['Metro/tram passes in both cities', 28, 'EUR', 'typical'],
-    ],
-    staying: [
-      ['Hostel dorm Lisbon, 2 nights × €28', 56, 'EUR', 'hostels'],
-      ['Hostel dorm Porto, 2 nights × €24', 48, 'EUR', 'hostels'],
-    ],
-    eating: [['5 days × €28', 140, 'EUR', 'typical']],
-    doing: [
-      ['Jerónimos Monastery', 18, 'EUR', 'typical'],
-      ['Port cellar tour + tasting in Gaia', 20, 'EUR', 'typical'],
+      ['Sunrise hot-air balloon flight', 250, 'USD', 'typical', 'can be grounded by wind; ~$550 trip without it'],
+      ['Göreme Open-Air Museum', 20, 'USD', 'typical'],
     ],
   },
   italy: {
     gettingThere: [
-      ['Flight BCN → Rome (one way) incl. cabin bag', 60, 'EUR', 'typical'],
-      ['Flight Pisa/Florence → BCN (one way) incl. cabin bag', 60, 'EUR', 'typical'],
-      ['Italo/Frecciarossa Rome → Florence, booked ahead', 30, 'EUR', 'typical'],
-      ['Airport buses + Rome metro 48h', 25, 'EUR', 'typical'],
+      ['Flight BCN → Naples (one way) incl. cabin bag', 60, 'EUR', 'typical'],
+      ['Flight Rome → BCN (one way) incl. cabin bag', 60, 'EUR', 'typical'],
+      ['SITA buses + ferries on the Amalfi Coast', 30, 'EUR', 'typical'],
+      ['Train Naples/Salerno → Florence', 40, 'EUR', 'typical'],
+      ['Val d\'Orcia day trip by bus', 35, 'EUR', 'typical'],
+      ['Train Florence → Rome, booked ahead', 30, 'EUR', 'typical'],
+      ['Local buses and metro', 30, 'EUR', 'typical'],
     ],
-    staying: [['Hostel dorm, 4 nights × €35 + city tax', 160, 'EUR', 'hostels', '€140 beds + ~€20 tourist tax']],
-    eating: [['5 days × €32 (pizza al taglio, trattorie, gelato)', 160, 'EUR', 'typical']],
+    staying: [
+      ['Hostel Amalfi Coast, 3 nights × €40', 120, 'EUR', 'hostels', 'before high season'],
+      ['Hostel Florence, 4 nights × €35', 140, 'EUR', 'hostels'],
+      ['Hostel Rome over Easter, 4 nights × €40', 160, 'EUR', 'hostels', 'book first: Easter is busy'],
+      ['City tourist taxes', 30, 'EUR', 'typical'],
+    ],
+    eating: [['12 days × €28 (pizza al taglio, trattorie, gelato)', 336, 'EUR', 'typical']],
     doing: [
       ['Colosseum + Forum + Palatine', 20, 'EUR', 'colosseum'],
       ['Uffizi Galleries (advance)', 29, 'EUR', 'uffizi'],
+      ['Vatican Museums', 25, 'EUR', 'typical'],
     ],
   },
-  greece: {
+  madeira: {
     gettingThere: [
-      ['Vueling/Aegean BCN ⇄ ATH incl. cabin bag (May)', 140, 'EUR', 'typical'],
-      ['Blue Star ferry Piraeus ⇄ Naxos', 105, 'EUR', 'naxos', '€52.50 each way'],
-      ['Airport metro + Piraeus metro', 23, 'EUR', 'typical'],
+      ['TAP BCN ⇄ Funchal via Lisbon', 244.6, 'USD', 'expedia'],
+      ['Airport bus both ways', 15, 'USD', 'typical'],
     ],
-    staying: [
-      ['Hostel dorm Athens, 2 nights × €30', 60, 'EUR', 'hostels'],
-      ['Hostel/budget room Naxos, 2 nights × €30', 60, 'EUR', 'typical'],
-    ],
-    eating: [['5 days × €30 (gyros, souvlaki, a taverna splurge)', 150, 'EUR', 'typical']],
+    staying: [['109 Funchal Hostel, 3 nights', 118, 'USD', 'expedia']],
+    eating: [['4 days × €23', 92, 'EUR', 'typical']],
     doing: [
-      ['Acropolis', 30, 'EUR', 'acropolis'],
-      ['Scooter rental for a Naxos beach day', 30, 'EUR', 'typical'],
+      ['Sunrise taxi up to Pico do Areeiro', 45, 'EUR', 'typical', 'almost no buses go up'],
+      ['Taxi back from Achada do Teixeira', 35, 'EUR', 'typical', 'the trail is one-way'],
+      ['PR1 trail slot + Pedra Rija stretch', 15, 'EUR', 'pr1'],
     ],
   },
-  'london-2': {
+  algarve: {
     gettingThere: [
-      ['easyJet/Ryanair BCN ⇄ London incl. cabin bag', 100, 'EUR', 'typical', 'ETA already paid on London I'],
-      ['Airport train both ways', 24, 'GBP', 'typical'],
-      ['Tube/bus, 3 days at the daily cap', 24, 'GBP', 'typical'],
+      ['Vueling BCN ⇄ Faro, nonstop', 90, 'USD', 'expedia'],
+      ['Airport transfer + local buses', 20, 'USD', 'typical'],
     ],
-    staying: [['Hostel dorm, 2 nights × £32', 64, 'GBP', 'hostels']],
-    eating: [['3 days × £28 (Borough Market counts)', 84, 'GBP', 'typical']],
+    staying: [['Hostel dorm in Lagos, 3 nights × $29', 86, 'USD', 'typical']],
+    eating: [['4 days × €28', 112, 'EUR', 'typical']],
     doing: [
-      ['Westminster Abbey', 30, 'GBP', 'typical'],
-      ['Thames Clipper to Greenwich', 10, 'GBP', 'typical'],
+      ['Benagil cave boat or kayak tour', 30, 'EUR', 'typical', 'winter swell cancels more tours'],
+      ['Ponta da Piedade grotto boat', 25, 'EUR', 'typical'],
     ],
+  },
+  picos: {
+    gettingThere: [
+      ['Flight BCN ⇄ Asturias incl. cabin bag', 147, 'USD', 'kayak'],
+      ['Rental car, 3 days', 120, 'USD', 'typical'],
+      ['Fuel', 40, 'USD', 'typical'],
+    ],
+    staying: [['Hostel/albergue, 3 nights × €30', 90, 'EUR', 'typical']],
+    eating: [['4 days × €28', 112, 'EUR', 'typical']],
+    doing: [['Fuente Dé cable car, return', 21, 'EUR', 'typical', 'Cares gorge and Covadonga lakes are free']],
   },
 };
 
@@ -222,7 +187,7 @@ _Estimated on ${ESTIMATE_DATE}. Every number on the site comes from this file, g
 
 ## Method
 
-- **Style:** budget airlines (Vueling, Ryanair, easyJet, Wizz) booked a few weeks out with a personal item + cabin bag; well-rated hostel dorm beds in good locations (not the cheapest); cheap restaurants and street food; public transport; one or two paid headline activities per trip.
+- **Style:** budget airlines (Vueling, Ryanair, TAP) booked a few weeks out with a personal item + cabin bag; well-rated hostel dorm beds in good locations (not the cheapest); cheap restaurants and street food; public transport, or a rental car where buses don't reach (Lanzarote, the Picos); one or two paid headline activities per trip.\n- **Each trip is priced as its own round trip from Barcelona.** The flight home to the US isn't included.
 - **Categories:** Getting there (incl. airport transfers and local transit), Staying, Eating, Doing.
 - **Exchange rates (USD per unit):** €1 = $${RATES.EUR.toFixed(2)}, £1 = $${RATES.GBP.toFixed(2)}, 1 MAD = $${RATES.MAD.toFixed(4)} (9.30 MAD per $1).
   The brief suggested €1 = $1.08, but current data says otherwise: ${SOURCES.fx}.

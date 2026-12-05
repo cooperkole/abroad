@@ -13,15 +13,17 @@ Judgment calls made while building, so future me knows why things are the way th
 - **Pool money beyond every budget** shows as a "bonus trip" line in the general-fund card (`unallocatedSurplus`).
 
 ## Dates (all tentative)
-- Spain trips are spread Jan–Mar: Madrid I (Jan 15–17), Seville (Jan 29–31), Granada (Feb 26–28), San Sebastián + Bilbao (Mar 4–7), Madrid II + Toledo (Mar 19–21).
-- Morocco falls in **Holy Week / spring break, Mar 23–27**, since Easter 2027 is Mar 28 and Barcelona programs usually break then.
-- Portugal (Apr 25–29), Italy (May 1–5), Greece (May 7–11), and London II (May 13–15, the natural last stop before flying home) are in the **post-program weeks**. Greece is in May for island season, as the brief asked.
-- London I (Feb), Budapest (Mar 11–14), and Amsterdam (Apr 8–11) fill normal weekends during the semester.
-- I added `sortDate` (ISO) and `nights` fields to each trip, alongside the human-friendly `tentativeDate`. They're used for chronological sorting and the card meta line. I also added `flag`, `region` ("spain"/"beyond", which drives the filter chips) and `imageAlt`.
+- **Updated 2026-12-05 to the trips I actually want to do** (my "Spring 2027 Trip Plan" doc). The 13 placeholder trips from the first build are gone. The order follows the weather: trips that work in any season go early, the Sahara takes early March before the heat, and the three that need spring take April's weekends.
+- Semester weekends leave Thursday night and come back Sunday: Lanzarote (Jan 21–24), Madrid + Segovia with friends (Jan 29–31), Tromsø (Feb 4–7, the optional splurge), Granada + the Alpujarras (Feb 18–21), Porto + Douro (Feb 25–28), Morocco's Sahara tour (Mar 4–8, back Monday), Cappadocia (Mar 11–14), Madeira (Apr 1–4), the Algarve (Apr 8–11, calmer seas for the Benagil caves) and the Picos de Europa (Apr 15–18, as late as possible for snow).
+- **Italy (Amalfi, Florence, Rome) fills the Holy Week break, Mar 18–29**, ending with Easter Sunday in Rome on Mar 28. It uses the "Spring break · " date prefix the card code already strips for the postmark.
+- **The business trip after the program (Dubai, Abu Dhabi, Riyadh, Jeddah, Cairo, Apr 25 to May 12) and the optional Rwanda add-on aren't on the site.** This is a family gift list for trips, and those are work. They're in the plan doc.
+- `madrid-1` became `madrid` (same Gran Vía photo). `granada`, `morocco` and `italy` kept their ids and photos. All amounts were still $0, so no received money moved.
 
 ## Images
 - **Wikimedia Commons instead of Unsplash/Pexels.** Unsplash's search needs an API key (the brief allows none), while the Commons API is keyless and returns license and author metadata, which made the credits exact. All photos are CC BY or CC BY-SA 2.0–4.0, with credits in `assets/img/CREDITS.md`, linked from the footer. They're cropped to 3:2 and exported at 1200px and 800px. Phones get the 800px version through `srcset`, which took Lighthouse from 77 to 98.
 - Every image loaded fine, so the illustrated-SVG fallback wasn't needed.
+- **Dec 2026: the seven new trips (Lanzarote, Tromsø, Porto, Cappadocia, Madeira, the Algarve, the Picos) use postcard-style illustrations, not photos.** Wikimedia Commons couldn't be reached from the session that made the update, and a generated picture needs no license or credit. Each `imageAlt` starts with "Illustration of". Swap in a Commons photo or my own whenever (see `PHOTOS_NEEDED.md`).
+- **The share preview (`og-image.jpg`) is unchanged.** It still shows Seville, Athens and London I from the first build, so its credits stay listed.
 
 ## Passcode gate
 - **The gate can't be dismissed**, even with Esc. Trip cards render behind a blurred backdrop, as the brief allows.

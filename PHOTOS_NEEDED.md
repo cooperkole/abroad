@@ -23,27 +23,25 @@ Or just tell Claude: "use assets/img/hero/cooper.jpg as the hero photo."
 
 | Trip | Filename | The shot |
 |---|---|---|
-| Madrid I | `assets/img/postcards/madrid-1.jpg` | Me in front of the Palacio Real, or at the Metrópolis building on Gran Vía |
-| Seville | `assets/img/postcards/seville.jpg` | Me on a bridge at Plaza de España |
-| London I | `assets/img/postcards/london-1.jpg` | Me with Tower Bridge behind |
-| Granada | `assets/img/postcards/granada.jpg` | Me at the Mirador de San Nicolás with the Alhambra behind |
-| San Sebastián + Bilbao | `assets/img/postcards/north-spain.jpg` | Me with Puppy at the Guggenheim, or on La Concha beach |
-| Budapest | `assets/img/postcards/budapest.jpg` | Me in the Széchenyi Baths outdoor pool, or with the Parliament across the Danube |
-| Madrid II + Toledo | `assets/img/postcards/madrid-2.jpg` | Me at the Mirador del Valle with Toledo behind |
-| Morocco | `assets/img/postcards/morocco.jpg` | Me in Jardin Majorelle (blue walls) or above Jemaa el-Fnaa |
-| Amsterdam | `assets/img/postcards/netherlands.jpg` | Me on a canal bridge (bike optional) |
-| Lisbon + Porto | `assets/img/postcards/portugal.jpg` | Me next to Tram 28, or on the Dom Luís I bridge in Porto |
-| Rome + Florence | `assets/img/postcards/italy.jpg` | Me at the Colosseum, or at Piazzale Michelangelo over Florence |
-| Athens + Naxos | `assets/img/postcards/greece.jpg` | Me at the Acropolis, or at the Portara on Naxos at sunset |
-| London II | `assets/img/postcards/london-2.jpg` | Me on the Prime Meridian line in Greenwich |
+| Lanzarote | `assets/img/postcards/lanzarote.jpg` | Me on the edge of a Timanfaya crater, or at Jameos del Agua |
+| Madrid + Segovia | `assets/img/postcards/madrid.jpg` | Me with the friends under the Segovia aqueduct |
+| Tromsø | `assets/img/postcards/tromso.jpg` | Me under the northern lights (tripod, long exposure) |
+| Granada + the Alpujarras | `assets/img/postcards/granada.jpg` | Me at the Mirador de San Nicolás with the Alhambra behind |
+| Porto + Douro Valley | `assets/img/postcards/porto.jpg` | Me on the top deck of the Dom Luís I bridge |
+| Morocco: Sahara desert tour | `assets/img/postcards/morocco.jpg` | Me on a dune in Erg Chebbi at sunrise (camel optional) |
+| Cappadocia | `assets/img/postcards/cappadocia.jpg` | Me in the balloon basket over the fairy chimneys |
+| Amalfi, Florence + Rome | `assets/img/postcards/italy.jpg` | Me on the Path of the Gods, or at Piazzale Michelangelo over Florence |
+| Madeira | `assets/img/postcards/madeira.jpg` | Me on Pico do Areeiro at sunrise above the clouds |
+| Algarve coast | `assets/img/postcards/algarve.jpg` | Me inside the Benagil cave |
+| Picos de Europa | `assets/img/postcards/picos.jpg` | Me at Lago Enol, or on the Ruta del Cares |
 
 Then set the trip's `status` to `"done"` and add the `postcard` object. The README has the exact steps.
 
 ## Replacing a trip's *stock* image with my own
 
-Want my own photo on the trip card too, not just in Postcards home?
+Want my own photo on the trip card too, not just in Postcards home? Seven cards (Lanzarote, Tromsø, Porto, Cappadocia, Madeira, the Algarve, the Picos) show drawn illustrations for now, so those are the first to swap.
 1. Make a **landscape 3:2** version: `assets/img/trips/{id}.jpg` at **1200 × 800**, plus `assets/img/trips/{id}-800.jpg` at **800 × 533**. Both are required, and the data check fails if either is missing.
 2. Overwrite the existing files with the same names. No code changes are needed.
-3. Update that trip's `imageAlt` in `data/trips.json` (e.g. "Cooper at the Colosseum") and delete its row from `assets/img/CREDITS.md`.
+3. Update that trip's `imageAlt` in `data/trips.json` (e.g. "Cooper on Pico do Areeiro") and delete its row from `assets/img/CREDITS.md`.
 
 **Resizing on a Mac:** open the photo in Preview → Tools → Adjust Size → width 1200 → File → Export as JPEG at about 75% quality. Or just ask Claude to resize it.

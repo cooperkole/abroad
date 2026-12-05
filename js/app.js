@@ -7,7 +7,7 @@ const DEPART = new Date(2027, 0, 4);
 const HOME = new Date(2027, 4, 17);
 const KEY_STORE = 'abroad.key';
 const NAME_STORE = 'abroad.name';
-const COUNTRY_CODES = { Spain: 'ES', 'United Kingdom': 'UK', Hungary: 'HU', Morocco: 'MA', Netherlands: 'NL', Portugal: 'PT', Italy: 'IT', Greece: 'GR' };
+const COUNTRY_CODES = { Spain: 'ES', Norway: 'NO', Portugal: 'PT', Morocco: 'MA', Turkey: 'TR', Italy: 'IT' };
 const HOVER_DELAY = 180;
 
 const $ = (sel, root = document) => root.querySelector(sel);
