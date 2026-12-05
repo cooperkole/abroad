@@ -34,12 +34,14 @@ Or just tell Claude: "use assets/img/hero/cooper.jpg as the hero photo."
 | Madeira | `assets/img/postcards/madeira.jpg` | Me on Pico do Areeiro at sunrise above the clouds |
 | Algarve coast | `assets/img/postcards/algarve.jpg` | Me inside the Benagil cave |
 | Picos de Europa | `assets/img/postcards/picos.jpg` | Me at Lago Enol, or on the Ruta del Cares |
+| Business trip: Gulf + Cairo | `assets/img/postcards/business-trip.jpg` | Me at the Giza pyramids, or at the Edge of the World outside Riyadh |
+| Rwanda | `assets/img/postcards/rwanda.jpg` | Me on the gorilla trek in the Virungas |
 
 Then set the trip's `status` to `"done"` and add the `postcard` object. The README has the exact steps.
 
 ## Replacing a trip's *stock* image with my own
 
-Want my own photo on the trip card too, not just in Postcards home? Seven cards (Lanzarote, Tromsø, Porto, Cappadocia, Madeira, the Algarve, the Picos) show drawn illustrations for now, so those are the first to swap.
+Want my own photo on the trip card too, not just in Postcards home? Nine cards (Lanzarote, Tromsø, Porto, Cappadocia, Madeira, the Algarve, the Picos, the business trip and Rwanda) show drawn illustrations for now, so those are the first to swap.
 1. Make a **landscape 3:2** version: `assets/img/trips/{id}.jpg` at **1200 × 800**, plus `assets/img/trips/{id}-800.jpg` at **800 × 533**. Both are required, and the data check fails if either is missing.
 2. Overwrite the existing files with the same names. No code changes are needed.
 3. Update that trip's `imageAlt` in `data/trips.json` (e.g. "Cooper on Pico do Areeiro") and delete its row from `assets/img/CREDITS.md`.

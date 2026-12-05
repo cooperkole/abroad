@@ -253,6 +253,52 @@
       "image": "assets/img/trips/picos.jpg",
       "imageAlt": "Illustration of snow-tipped limestone peaks reflected in a mountain lake, with a cow in the meadow",
       "postcard": null
+    },
+    {
+      "id": "business-trip",
+      "name": "Business trip: Gulf + Cairo",
+      "country": "UAE, Saudi Arabia + Egypt",
+      "flag": "🌍",
+      "region": "beyond",
+      "tentativeDate": "Apr 25–May 12",
+      "sortDate": "2027-04-25",
+      "nights": 17,
+      "budget": 2850,
+      "breakdown": {
+        "gettingThere": 810,
+        "staying": 985,
+        "eating": 516,
+        "doing": 275
+      },
+      "received": 0,
+      "status": "upcoming",
+      "blurb": "Right after the semester: meetings for KG Industries in Dubai, Abu Dhabi, Riyadh, Jeddah and Cairo, with the weekends for Diriyah, the Edge of the World and the pyramids at Giza.",
+      "image": "assets/img/trips/business-trip.jpg",
+      "imageAlt": "Illustration of a desert city skyline with a tall tower beside the pyramids at sunset",
+      "postcard": null
+    },
+    {
+      "id": "rwanda",
+      "name": "Rwanda",
+      "country": "Rwanda",
+      "flag": "🇷🇼",
+      "region": "beyond",
+      "tentativeDate": "May 12–15",
+      "sortDate": "2027-05-12",
+      "nights": 3,
+      "budget": 725,
+      "breakdown": {
+        "gettingThere": 380,
+        "staying": 0,
+        "eating": 75,
+        "doing": 200
+      },
+      "received": 0,
+      "status": "upcoming",
+      "blurb": "Kigali on the way home, with a trek into the misty Virunga volcanoes to see mountain gorillas.",
+      "image": "assets/img/trips/rwanda.jpg",
+      "imageAlt": "Illustration of misty green hills and volcano peaks, with banana plants in front",
+      "postcard": null
     }
   ]
 }

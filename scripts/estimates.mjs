@@ -23,6 +23,8 @@ const SOURCES = {
   civitatis: 'Civitatis "3-Day Merzouga Desert Tour from Marrakech", from $114 (transport, 2 nights, breakfasts and dinners, camel rides; lunches and kasbah fees extra), checked 2026-11-30',
   pr1: 'PR1 Pico do Areeiro–Pico Ruivo: one-way, slot booked on the SIMplifica portal €10.50, plus €4.50 for the first stretch to Pedra Rija (2026 rules: thisismadeiraisland.com, visitmadeira.com)',
   kayak: 'Kayak, Nov 2026: BCN ⇄ Asturias about $147 on average',
+  plan: 'Spring 2027 Trip Plan assumptions (Nov 30, 2026): rooms about $65 a night in the Gulf and $45 in Cairo, food $36 a day in the Gulf and $20 in Cairo',
+  egyptair: 'EgyptAir Cairo → Kigali nonstop, from $380 one way (Expedia, 2026-11-30); flies 3 times a week (flightconnections.com)',
   typical: 'Typical 2026 figure, not individually spot-checked — labelled as an estimate',
 };
 
@@ -170,6 +172,37 @@ const ESTIMATES = {
     staying: [['Hostel/albergue, 3 nights × €30', 90, 'EUR', 'typical']],
     eating: [['4 days × €28', 112, 'EUR', 'typical']],
     doing: [['Fuente Dé cable car, return', 21, 'EUR', 'typical', 'Cares gorge and Covadonga lakes are free']],
+  },
+  'business-trip': {
+    gettingThere: [
+      ['Flight BCN → Dubai (one way)', 450, 'USD', 'typical'],
+      ['Bus Dubai → Abu Dhabi', 10, 'USD', 'typical'],
+      ['Flight Abu Dhabi → Riyadh', 150, 'USD', 'typical'],
+      ['Flight Riyadh → Jeddah', 80, 'USD', 'typical'],
+      ['Flight Jeddah → Cairo', 120, 'USD', 'typical', 'visas not included'],
+    ],
+    staying: [
+      ['Rooms in Dubai, Abu Dhabi, Riyadh and Jeddah, 11 nights × $65', 715, 'USD', 'plan'],
+      ['Room in Cairo, 6 nights × $45', 270, 'USD', 'plan'],
+    ],
+    eating: [
+      ['Gulf, 11 days × $36', 396, 'USD', 'plan'],
+      ['Cairo, 6 days × $20', 120, 'USD', 'plan'],
+    ],
+    doing: [
+      ['Edge of the World day tour from Riyadh', 110, 'USD', 'typical'],
+      ['Diriyah (At-Turaif)', 30, 'USD', 'typical'],
+      ['Burj Khalifa observation deck', 50, 'USD', 'typical'],
+      ['Giza pyramids plateau', 35, 'USD', 'typical'],
+      ['Grand Egyptian Museum', 30, 'USD', 'typical'],
+      ['Saqqara', 20, 'USD', 'typical'],
+    ],
+  },
+  rwanda: {
+    gettingThere: [['EgyptAir Cairo → Kigali nonstop (one way)', 380, 'USD', 'egyptair', 'flight home to the US not included']],
+    staying: [['Place to stay in Kigali, already arranged', 0, 'USD', 'typical']],
+    eating: [['3 days of meals', 75, 'USD', 'typical', 'everything else there is covered']],
+    doing: [['Mountain gorilla trek, through my arrangement', 200, 'USD', 'typical']],
   },
 };
 

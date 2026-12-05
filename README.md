@@ -33,7 +33,7 @@ Claude should then:
 2. Run `node scripts/validate-data.mjs` and `node --test tests/*.test.mjs`.
 3. Commit with a message like `Log $100 to Porto` (no names) and push to `main`.
 
-Trip ids: `lanzarote`, `madrid`, `tromso`, `granada`, `porto`, `morocco`, `cappadocia`, `italy`, `madeira`, `algarve`, `picos`.
+Trip ids: `lanzarote`, `madrid`, `tromso`, `granada`, `porto`, `morocco`, `cappadocia`, `italy`, `madeira`, `algarve`, `picos`, `business-trip`, `rwanda`.
 
 ---
 

@@ -18,7 +18,7 @@ CC BY-SA licenses ask that adapted versions keep the same license, so these crop
 
 The share preview image (`assets/img/og-image.jpg`) is a collage of the Barcelona, Seville, Florence, Athens and London I photos above, under the same licenses. Seville, Athens and London I are no longer trip cards, so those rows are marked "share preview only".
 
-The Lanzarote, Tromsø, Porto, Cappadocia, Madeira, Algarve and Picos de Europa pictures are illustrations made for this site, so they need no credit.
+The Lanzarote, Tromsø, Porto, Cappadocia, Madeira, Algarve, Picos de Europa, business trip and Rwanda pictures are illustrations made for this site, so they need no credit.
 
 Favicon and all other graphics were made for this site.
 

@@ -7,7 +7,7 @@ const DEPART = new Date(2027, 0, 4);
 const HOME = new Date(2027, 4, 17);
 const KEY_STORE = 'abroad.key';
 const NAME_STORE = 'abroad.name';
-const COUNTRY_CODES = { Spain: 'ES', Norway: 'NO', Portugal: 'PT', Morocco: 'MA', Turkey: 'TR', Italy: 'IT' };
+const COUNTRY_CODES = { Spain: 'ES', Norway: 'NO', Portugal: 'PT', Morocco: 'MA', Turkey: 'TR', Italy: 'IT', 'UAE, Saudi Arabia + Egypt': 'MENA', Rwanda: 'RW' };
 const HOVER_DELAY = 180;
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -70,6 +70,9 @@ function legendHtml(a) {
   </ul>`;
 }
 
+// A range across two months ("25–May 12") is too wide for the round postmark, so it shows the start day.
+const postmarkDays = (days) => (days.length > 6 ? days.split('–')[0].trim() : days);
+
 function tripCard(trip) {
   const a = state.alloc.trips[trip.id];
   const pct = Math.min(100, a.pct);
@@ -92,7 +95,7 @@ function tripCard(trip) {
                  sizes="(min-width: 1180px) 360px, (min-width: 720px) 46vw, 92vw"
                  width="1200" height="800" loading="lazy" decoding="async" alt="${esc(trip.imageAlt)}">
             <span class="stamp" aria-hidden="true"><span>${trip.flag}<small>${esc(COUNTRY_CODES[trip.country] ?? trip.country.slice(0, 2).toUpperCase())}</small></span></span>
-            <span class="postmark" aria-hidden="true"><span>${esc(month.toUpperCase())}</span><b>${esc(rest.join(' '))}</b></span>
+            <span class="postmark" aria-hidden="true"><span>${esc(month.toUpperCase())}</span><b>${esc(postmarkDays(rest.join(' ')))}</b></span>
             ${a.funded ? '<span class="funded-stamp" aria-hidden="true">FUNDED ✓</span>' : ''}
           </div>
           <div class="front-body">

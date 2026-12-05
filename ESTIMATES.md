@@ -25,6 +25,8 @@ _Estimated on 2026-12-05. Every number on the site comes from this file, generat
 - **civitatis**: Civitatis "3-Day Merzouga Desert Tour from Marrakech", from $114 (transport, 2 nights, breakfasts and dinners, camel rides; lunches and kasbah fees extra), checked 2026-11-30
 - **pr1**: PR1 Pico do Areeiro–Pico Ruivo: one-way, slot booked on the SIMplifica portal €10.50, plus €4.50 for the first stretch to Pedra Rija (2026 rules: thisismadeiraisland.com, visitmadeira.com)
 - **kayak**: Kayak, Nov 2026: BCN ⇄ Asturias about $147 on average
+- **plan**: Spring 2027 Trip Plan assumptions (Nov 30, 2026): rooms about $65 a night in the Gulf and $45 in Cairo, food $36 a day in the Gulf and $20 in Cairo
+- **egyptair**: EgyptAir Cairo → Kigali nonstop, from $380 one way (Expedia, 2026-11-30); flies 3 times a week (flightconnections.com)
 
 ## Lanzarote (lanzarote) — Jan 21–24, 3 nights
 
@@ -195,6 +197,41 @@ Subtotal $388 + 10% buffer = $427 → **$425**
 Getting there **$307** · Staying **$103** · Eating **$129** · Doing **$24**  
 Subtotal $563 + 10% buffer = $619 → **$625**
 
+## Business trip: Gulf + Cairo (business-trip) — Apr 25–May 12, 17 nights
+
+| Category | Item | Local | USD | Source / assumption |
+|---|---|---|---|---|
+| Getting there | Flight BCN → Dubai (one way) | $450 | $450 | _estimate_ |
+| Getting there | Bus Dubai → Abu Dhabi | $10 | $10 | _estimate_ |
+| Getting there | Flight Abu Dhabi → Riyadh | $150 | $150 | _estimate_ |
+| Getting there | Flight Riyadh → Jeddah | $80 | $80 | _estimate_ |
+| Getting there | Flight Jeddah → Cairo | $120 | $120 | _estimate_ — visas not included |
+| Staying | Rooms in Dubai, Abu Dhabi, Riyadh and Jeddah, 11 nights × $65 | $715 | $715 | spot-checked: plan |
+| Staying | Room in Cairo, 6 nights × $45 | $270 | $270 | spot-checked: plan |
+| Eating | Gulf, 11 days × $36 | $396 | $396 | spot-checked: plan |
+| Eating | Cairo, 6 days × $20 | $120 | $120 | spot-checked: plan |
+| Doing | Edge of the World day tour from Riyadh | $110 | $110 | _estimate_ |
+| Doing | Diriyah (At-Turaif) | $30 | $30 | _estimate_ |
+| Doing | Burj Khalifa observation deck | $50 | $50 | _estimate_ |
+| Doing | Giza pyramids plateau | $35 | $35 | _estimate_ |
+| Doing | Grand Egyptian Museum | $30 | $30 | _estimate_ |
+| Doing | Saqqara | $20 | $20 | _estimate_ |
+
+Getting there **$810** · Staying **$985** · Eating **$516** · Doing **$275**  
+Subtotal $2,586 + 10% buffer = $2,845 → **$2,850**
+
+## Rwanda (rwanda) — May 12–15, 3 nights
+
+| Category | Item | Local | USD | Source / assumption |
+|---|---|---|---|---|
+| Getting there | EgyptAir Cairo → Kigali nonstop (one way) | $380 | $380 | spot-checked: egyptair — flight home to the US not included |
+| Staying | Place to stay in Kigali, already arranged | $0 | $0 | _estimate_ |
+| Eating | 3 days of meals | $75 | $75 | _estimate_ — everything else there is covered |
+| Doing | Mountain gorilla trek, through my arrangement | $200 | $200 | _estimate_ |
+
+Getting there **$380** · Staying **$0** · Eating **$75** · Doing **$200**  
+Subtotal $655 + 10% buffer = $721 → **$725**
+
 ## Summary
 
 | Trip | Tentative dates (2027) | Budget |
@@ -210,4 +247,6 @@ Subtotal $563 + 10% buffer = $619 → **$625**
 | Madeira | Apr 1–4 | $650 |
 | Algarve coast | Apr 8–11 | $425 |
 | Picos de Europa | Apr 15–18 | $625 |
-| **Total** | | **$7,150** |
+| Business trip: Gulf + Cairo | Apr 25–May 12 | $2,850 |
+| Rwanda | May 12–15 | $725 |
+| **Total** | | **$10,725** |
