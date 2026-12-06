@@ -37,7 +37,7 @@ Judgment calls made while building, so future me knows why things are the way th
 - **Phone detection:** iPhone/iPad (including iPadOS's "Macintosh + touch" disguise) → `sms:{phone}&body=`. Android → `sms:{phone}?body=`. Everything else gets the desktop copy-the-message fallback.
 - **After sending, the thank-you screen has a "Texts didn't open? Try again" link** (a real `sms:` anchor) and a "Copy number" button for Zelle.
 - **The trip picker in the modal can be changed**, so you can switch from Seville to the general fund without closing it. Funded trips are labelled "(already funded!)".
-- **Amounts:** chips for $25/$50/$100/$250, or a custom $1–$10,000 with up to two decimals.
+- **Amounts:** chips for $149/$249/$399, a "whole trip" chip, or a custom $1–$10,000 with up to two decimals. The whole-trip chip shows exactly what that trip still needs (budget minus what it already has, including its share of the general fund), so it updates as money comes in. It hides for the general fund and for trips that are already funded.
 - **Name** is saved in `localStorage` only. It's never sent anywhere except inside the text the person sends themselves.
 
 ## Design and accessibility

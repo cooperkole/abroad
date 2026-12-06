@@ -310,16 +310,36 @@ function tripName(id) {
   return state.data.trips.find((t) => t.id === id)?.name ?? null;
 }
 
+/** What's still needed to fully fund a trip, in whole dollars; null for the general fund or a funded trip. */
+function wholeTripAmount(id) {
+  const trip = state.data.trips.find((t) => t.id === id);
+  if (!trip) return null;
+  const left = Math.ceil(trip.budget - state.alloc.trips[id].total);
+  return left > 0 ? left : null;
+}
+
 function currentAmount() {
   const form = $('[data-chip-form]');
   const choice = form.amount.value;
   if (choice === 'custom') return parseAmount(form.custom.value);
+  if (choice === 'whole') return wholeTripAmount(form.trip.value);
   return parseAmount(choice);
+}
+
+// The "whole trip" chip follows the selected trip, and hides for the general fund or a funded trip.
+function updateWholeChip() {
+  const form = $('[data-chip-form]');
+  const whole = wholeTripAmount(form.trip.value);
+  const wrap = $('[data-whole-wrap]');
+  wrap.hidden = whole == null;
+  $('[data-whole-amount]').textContent = whole == null ? '' : formatAmount(whole);
+  if (whole == null && form.amount.value === 'whole') form.amount.value = '149';
 }
 
 function updatePreview() {
   const form = $('[data-chip-form]');
   const name = form.name.value.trim() || '…';
+  updateWholeChip();
   const amount = currentAmount();
   $('[data-custom-wrap]').hidden = form.amount.value !== 'custom';
   $('[data-preview]').textContent = buildMessage({ name, amount: amount ?? 0, tripName: tripName(form.trip.value) })
@@ -345,6 +365,7 @@ function openChip(id) {
   sel.innerHTML = `<option value="general">The general fund</option>` +
     trips.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}${state.alloc.trips[t.id].funded ? ' (already funded!)' : ''}</option>`).join('');
   sel.value = id;
+  form.amount.value = '149';
   form.name.value = store.get(NAME_STORE) || '';
   $('[data-chip-error]').textContent = '';
   $('[data-send-label]').textContent = state.platform === 'desktop' ? 'Get the message' : 'Open my texts';

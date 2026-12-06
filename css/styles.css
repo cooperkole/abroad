@@ -470,6 +470,9 @@ dialog[open] { animation: pop-in 0.28s cubic-bezier(.2, 1.2, .4, 1); }
 }
 .amount-chips input:checked + span { background: var(--navy); border-color: var(--navy); color: var(--card); }
 .amount-chips input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+.amount-chips label[hidden] { display: none; }
+.whole-trip span { display: inline-flex; align-items: center; gap: 0.3em; border-style: dashed; border-color: var(--red); white-space: nowrap; }
+.whole-trip input:checked + span { background: var(--red); border-color: var(--red); border-style: solid; color: var(--red-ink); }
 .custom-amount { position: relative; display: block; margin-top: 10px; }
 .custom-amount[hidden] { display: none; }
 .custom-amount .dollar { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-weight: 700; }
