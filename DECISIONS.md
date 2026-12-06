@@ -23,7 +23,7 @@ Judgment calls made while building, so future me knows why things are the way th
 ## Images
 - **Wikimedia Commons instead of Unsplash/Pexels.** Unsplash's search needs an API key (the brief allows none), while the Commons API is keyless and returns license and author metadata, which made the credits exact. All photos are CC BY or CC BY-SA 2.0–4.0, with credits in `assets/img/CREDITS.md`, linked from the footer. They're cropped to 3:2 and exported at 1200px and 800px. Phones get the 800px version through `srcset`, which took Lighthouse from 77 to 98.
 - Every image loaded fine, so the illustrated-SVG fallback wasn't needed.
-- **Dec 2026: the nine new trips (Lanzarote, Tromsø, Porto, Cappadocia, Madeira, the Algarve, the Picos, the business trip, Rwanda) use postcard-style illustrations, not photos.** Wikimedia Commons couldn't be reached from the session that made the update, and a generated picture needs no license or credit. Each `imageAlt` starts with "Illustration of". Swap in a Commons photo or my own whenever (see `PHOTOS_NEEDED.md`).
+- **Dec 2026: the nine new trips (Lanzarote, Tromsø, Porto, Cappadocia, Madeira, the Algarve, the Picos, the business trip, Rwanda) briefly used drawn illustrations, then got Wikimedia Commons photos.** Morocco's Marrakech photo was swapped for Erg Chebbi dunes to match the Sahara-tour blurb. Credits are in `assets/img/CREDITS.md`.
 - **The share preview (`og-image.jpg`) is unchanged.** It still shows Seville, Athens and London I from the first build, so its credits stay listed.
 
 ## Passcode gate

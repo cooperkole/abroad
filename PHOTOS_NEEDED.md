@@ -41,7 +41,7 @@ Then set the trip's `status` to `"done"` and add the `postcard` object. The READ
 
 ## Replacing a trip's *stock* image with my own
 
-Want my own photo on the trip card too, not just in Postcards home? Nine cards (Lanzarote, Tromsø, Porto, Cappadocia, Madeira, the Algarve, the Picos, the business trip and Rwanda) show drawn illustrations for now, so those are the first to swap.
+Want my own photo on the trip card too, not just in Postcards home?
 1. Make a **landscape 3:2** version: `assets/img/trips/{id}.jpg` at **1200 × 800**, plus `assets/img/trips/{id}-800.jpg` at **800 × 533**. Both are required, and the data check fails if either is missing.
 2. Overwrite the existing files with the same names. No code changes are needed.
 3. Update that trip's `imageAlt` in `data/trips.json` (e.g. "Cooper on Pico do Areeiro") and delete its row from `assets/img/CREDITS.md`.

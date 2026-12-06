@@ -21,7 +21,7 @@
       "status": "upcoming",
       "blurb": "Driving the moonscape of Timanfaya, where the ground is hot enough to cook on, then black-sand beaches and César Manrique's lava-cave pool at Jameos del Agua. About 21°C in January.",
       "image": "assets/img/trips/lanzarote.jpg",
-      "imageAlt": "Illustration of red volcanic cones above a black lava field at sunset, with the sea behind",
+      "imageAlt": "Rust-red and ochre volcanic cones rolling across the lava fields of Timanfaya, Lanzarote",
       "postcard": null
     },
     {
@@ -67,7 +67,7 @@
       "status": "upcoming",
       "blurb": "Chasing the northern lights 350 km above the Arctic Circle, right in aurora season. It's the splurge of the semester, so it's the first one I'd cut.",
       "image": "assets/img/trips/tromso.jpg",
-      "imageAlt": "Illustration of green and violet northern lights over snowy mountains, with a red cabin by a fjord",
+      "imageAlt": "Green northern lights swirling over snowy mountains near Tromsø at night",
       "postcard": null
     },
     {
@@ -113,7 +113,7 @@
       "status": "upcoming",
       "blurb": "Port cellars across the river in Gaia, a slow train up the Douro Valley to the vineyards, and the double-decker Dom Luís I bridge at sunset.",
       "image": "assets/img/trips/porto.jpg",
-      "imageAlt": "Illustration of the iron arch of the Dom Luís I bridge over the Douro, with colorful Porto houses on the hill",
+      "imageAlt": "Porto's colorful Ribeira waterfront stacked up the hill above the Douro river",
       "postcard": null
     },
     {
@@ -136,7 +136,7 @@
       "status": "upcoming",
       "blurb": "From Marrakech over the Atlas Mountains to Aït Benhaddou, then a camel ride into the Erg Chebbi dunes and a night in a desert camp under the stars.",
       "image": "assets/img/trips/morocco.jpg",
-      "imageAlt": "Jemaa el-Fnaa square in Marrakech at sunset with market stalls and the Koutoubia minaret",
+      "imageAlt": "A camel caravan crossing the towering orange dunes of Erg Chebbi in the Sahara",
       "postcard": null
     },
     {
@@ -159,7 +159,7 @@
       "status": "upcoming",
       "blurb": "Sunrise in a hot-air balloon over the fairy chimneys, a night in a cave hotel, and hikes through the Rose and Love valleys.",
       "image": "assets/img/trips/cappadocia.jpg",
-      "imageAlt": "Illustration of colorful hot-air balloons at dawn over the rock chimneys of Cappadocia",
+      "imageAlt": "A striped hot-air balloon floating over the rock chimneys and valleys of Cappadocia",
       "postcard": null
     },
     {
@@ -205,7 +205,7 @@
       "status": "upcoming",
       "blurb": "Sunrise on Pico do Areeiro above a sea of clouds, then the ridge trail over to Pico Ruivo, Madeira's highest peak.",
       "image": "assets/img/trips/madeira.jpg",
-      "imageAlt": "Illustration of a mountain summit at sunrise rising out of a sea of clouds",
+      "imageAlt": "Jagged volcanic peaks of Madeira with a sea of clouds pooling between them",
       "postcard": null
     },
     {
@@ -228,7 +228,7 @@
       "status": "upcoming",
       "blurb": "Kayaking into the Benagil sea cave and boating under the golden arches of Ponta da Piedade, in April once the winter swell calms down.",
       "image": "assets/img/trips/algarve.jpg",
-      "imageAlt": "Illustration of golden sea cliffs, a rock arch and a kayak on turquoise water",
+      "imageAlt": "Golden sea stacks and cliffs at Ponta da Piedade on the Algarve coast",
       "postcard": null
     },
     {
@@ -251,7 +251,7 @@
       "status": "upcoming",
       "blurb": "The Ruta del Cares gorge walk, the Covadonga lakes, and the Fuente Dé cable car up into the limestone peaks.",
       "image": "assets/img/trips/picos.jpg",
-      "imageAlt": "Illustration of snow-tipped limestone peaks reflected in a mountain lake, with a cow in the meadow",
+      "imageAlt": "Snow-streaked limestone peaks reflected in a still mountain lake in the Picos de Europa",
       "postcard": null
     },
     {
@@ -274,7 +274,7 @@
       "status": "upcoming",
       "blurb": "Right after the semester: meetings for KG Industries in Dubai, Abu Dhabi, Riyadh, Jeddah and Cairo, with the weekends for Diriyah, the Edge of the World and the pyramids at Giza.",
       "image": "assets/img/trips/business-trip.jpg",
-      "imageAlt": "Illustration of a desert city skyline with a tall tower beside the pyramids at sunset",
+      "imageAlt": "The Pyramids of Giza rising out of the desert under a pale blue sky",
       "postcard": null
     },
     {
@@ -297,7 +297,7 @@
       "status": "upcoming",
       "blurb": "Kigali on the way home, with a trek into the misty Virunga volcanoes to see mountain gorillas.",
       "image": "assets/img/trips/rwanda.jpg",
-      "imageAlt": "Illustration of misty green hills and volcano peaks, with banana plants in front",
+      "imageAlt": "A young mountain gorilla peering out of thick green foliage",
       "postcard": null
     }
   ]
