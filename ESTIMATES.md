@@ -59,19 +59,6 @@ Subtotal $578 + 10% buffer = $636 → **$625**
 Getting there **$101** · Staying **$69** · Eating **$110** · Doing **$28**  
 Subtotal $308 + 10% buffer = $339 → **$350**
 
-## Tromsø (tromso) — Feb 4–7, 3 nights
-
-| Category | Item | Local | USD | Source / assumption |
-|---|---|---|---|---|
-| Getting there | Flights BCN ⇄ Tromsø via Oslo incl. cabin bag | $330 | $330 | _estimate_ |
-| Getting there | Airport bus both ways | $15 | $15 | _estimate_ |
-| Staying | Hostel dorm, 3 nights × $55 | $165 | $165 | _estimate_ — Norway is the priciest stop |
-| Eating | 4 days × $40 (supermarket breakfasts and lunches) | $160 | $160 | _estimate_ |
-| Doing | Small-group northern lights chase | $130 | $130 | _estimate_ — lights not guaranteed |
-
-Getting there **$345** · Staying **$165** · Eating **$160** · Doing **$130**  
-Subtotal $800 + 10% buffer = $880 → **$875**
-
 ## Granada + the Alpujarras (granada) — Feb 18–21, 3 nights
 
 | Category | Item | Local | USD | Source / assumption |
@@ -238,7 +225,6 @@ Subtotal $655 + 10% buffer = $721 → **$725**
 |---|---|---|
 | Lanzarote | Jan 21–24 | $625 |
 | Madrid + Segovia | Jan 29–31 | $350 |
-| Tromsø | Feb 4–7 | $875 |
 | Granada + the Alpujarras | Feb 18–21 | $425 |
 | Porto + Douro Valley | Feb 25–28 | $475 |
 | Morocco: Sahara desert tour | Mar 4–8 | $425 |
@@ -249,4 +235,4 @@ Subtotal $655 + 10% buffer = $721 → **$725**
 | Picos de Europa | Apr 15–18 | $625 |
 | Business trip: Gulf + Cairo | Apr 25–May 12 | $2,850 |
 | Rwanda | May 12–15 | $725 |
-| **Total** | | **$10,725** |
+| **Total** | | **$9,850** |

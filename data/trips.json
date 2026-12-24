@@ -48,29 +48,6 @@
       "postcard": null
     },
     {
-      "id": "tromso",
-      "name": "Tromsø",
-      "country": "Norway",
-      "flag": "🇳🇴",
-      "region": "beyond",
-      "tentativeDate": "Feb 4–7",
-      "sortDate": "2027-02-04",
-      "nights": 3,
-      "budget": 875,
-      "breakdown": {
-        "gettingThere": 345,
-        "staying": 165,
-        "eating": 160,
-        "doing": 130
-      },
-      "received": 0,
-      "status": "upcoming",
-      "blurb": "Chasing the northern lights 350 km above the Arctic Circle, right in aurora season. It's the splurge of the semester, so it's the first one I'd cut.",
-      "image": "assets/img/trips/tromso.jpg",
-      "imageAlt": "Green northern lights swirling over snowy mountains near Tromsø at night",
-      "postcard": null
-    },
-    {
       "id": "granada",
       "name": "Granada + the Alpujarras",
       "country": "Spain",

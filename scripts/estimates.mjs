@@ -57,15 +57,6 @@ const ESTIMATES = {
       ['Royal Palace', 14, 'EUR', 'typical', 'Prado & Reina Sofía are free for students under 25'],
     ],
   },
-  tromso: {
-    gettingThere: [
-      ['Flights BCN ⇄ Tromsø via Oslo incl. cabin bag', 330, 'USD', 'typical'],
-      ['Airport bus both ways', 15, 'USD', 'typical'],
-    ],
-    staying: [['Hostel dorm, 3 nights × $55', 165, 'USD', 'typical', 'Norway is the priciest stop']],
-    eating: [['4 days × $40 (supermarket breakfasts and lunches)', 160, 'USD', 'typical']],
-    doing: [['Small-group northern lights chase', 130, 'USD', 'typical', 'lights not guaranteed']],
-  },
   granada: {
     gettingThere: [
       ['Vueling BCN ⇄ GRX incl. cabin bag', 100, 'EUR', 'typical'],

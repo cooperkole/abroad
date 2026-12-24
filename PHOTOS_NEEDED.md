@@ -25,7 +25,6 @@ Or just tell Claude: "use assets/img/hero/cooper.jpg as the hero photo."
 |---|---|---|
 | Lanzarote | `assets/img/postcards/lanzarote.jpg` | Me on the edge of a Timanfaya crater, or at Jameos del Agua |
 | Madrid + Segovia | `assets/img/postcards/madrid.jpg` | Me with the friends under the Segovia aqueduct |
-| Tromsø | `assets/img/postcards/tromso.jpg` | Me under the northern lights (tripod, long exposure) |
 | Granada + the Alpujarras | `assets/img/postcards/granada.jpg` | Me at the Mirador de San Nicolás with the Alhambra behind |
 | Porto + Douro Valley | `assets/img/postcards/porto.jpg` | Me on the top deck of the Dom Luís I bridge |
 | Morocco: Sahara desert tour | `assets/img/postcards/morocco.jpg` | Me on a dune in Erg Chebbi at sunrise (camel optional) |
